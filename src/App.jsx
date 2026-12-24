@@ -7,6 +7,8 @@ import Auth from './pages/auth'
 import Dashboard from './pages/dashboard'
 import Link from './pages/link'
 import RedirectLink from './pages/redirect-link'
+import UrlProvider from './context'
+import RequireAuth from './components/require-auth'
 
 const router = createBrowserRouter([
   {
@@ -18,7 +20,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/dashboard',
-        element: <Dashboard/>
+        element: <RequireAuth><Dashboard/></RequireAuth> 
       },
       {
         path: '/auth',
@@ -26,7 +28,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/link/:id',
-        element: <Link/>
+        element: <RequireAuth> <Link/> </RequireAuth>
       },
       {
         path: '/:id',
@@ -40,7 +42,9 @@ function App() {
   
 
   return (
+    <UrlProvider>
     <RouterProvider router={router} />
+    </UrlProvider>
   )
 }
 

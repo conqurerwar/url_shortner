@@ -16,6 +16,8 @@ import * as Yup from 'yup'
 import useFetch from "@/hooks/use-fetch"
 import { login } from "@/db/apiAuth"
 import { useNavigate, useSearchParams } from "react-router-dom"
+//import { fetchModule } from "vite"
+import { UrlState } from "@/context"
 function Login() {
     const [errors, setErrors] = useState({})
     const [formData, setFormData] = useState({
@@ -37,11 +39,13 @@ function Login() {
     };
 
     const {data, error, loading, fn:fnLogin} = useFetch(login, formData);
+    const {fetchUser} = UrlState()
 
     useEffect(() =>{
         //console.log(data);
         if(error === null && data){
             navigate(`/dashboard?${longLink ? `createNew=${longLink}` : ""} `)
+            fetchUser();
         }
     }, [data, error])
 
